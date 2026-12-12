@@ -1,0 +1,16 @@
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema y editor
+.DS_Store
+.vscode/
+
+# Archivos de entrega y variables de entorno
+*.zip
+.env

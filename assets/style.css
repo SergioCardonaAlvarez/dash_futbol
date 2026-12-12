@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Football Data Hub · Estilos personalizados
+   Paleta común con el informe PDF: negro (#141414) + naranja (#ff7f0e)
+   ========================================================================== */
+
+:root {
+    --color-primario: #141414;
+    --color-acento: #ff7f0e;
+    --color-acento-oscuro: #e56f00;
+    --color-fondo: #f4f5f7;
+    --color-texto-suave: #6e6e6e;
+    --radio: 12px;
+    --sombra: 0 2px 10px rgba(0, 0, 0, 0.06);
+    --sombra-hover: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+/* --- Base ----------------------------------------------------------------- */
+body {
+    background-color: var(--color-fondo);
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--color-primario);
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    border-left: 5px solid var(--color-acento);
+    padding-left: 12px;
+}
+
+.contenido {
+    padding-bottom: 40px;
+}
+
+/* --- Barra de navegación -------------------------------------------------- */
+.navbar-principal {
+    background-color: var(--color-primario) !important;
+    border-bottom: 3px solid var(--color-acento);
+    box-shadow: var(--sombra);
+}
+
+.navbar-principal .navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.navbar-principal .navbar-brand .bi {
+    color: var(--color-acento);
+}
+
+.navbar-principal .nav-link {
+    font-weight: 500;
+    margin: 0 4px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar-principal .nav-link:hover {
+    color: var(--color-acento) !important;
+}
+
+.navbar-principal .nav-link.active {
+    background-color: var(--color-acento);
+    color: #fff !important;
+}
+
+/* --- Tarjetas --------------------------------------------------------------- */
+.card {
+    border: none;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primario);
+}
+
+/* KPIs */
+.kpi-card {
+    border-top: 4px solid var(--color-acento);
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+}
+
+.kpi-titulo {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-texto-suave);
+}
+
+.kpi-titulo .bi {
+    color: var(--color-acento);
+}
+
+.kpi-valor {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+/* Filtros */
+.filtros {
+    background-color: #fff;
+}
+
+.filtros .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-texto-suave);
+}
+
+.filtros .form-check-input:checked {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+/* Selector de fechas a ancho completo */
+.filtros .DateRangePicker,
+.filtros .DateRangePickerInput {
+    width: 100%;
+    border-radius: 6px;
+}
+
+.filtros .DateInput {
+    width: 45%;
+}
+
+.filtros .DateInput_input {
+    font-size: 0.95rem;
+    padding: 6px 10px;
+}
+
+.CalendarDay__selected,
+.CalendarDay__selected:hover {
+    background: var(--color-acento) !important;
+    border-color: var(--color-acento) !important;
+}
+
+.CalendarDay__selected_span {
+    background: #ffd8b0 !important;
+    border-color: #ffc48a !important;
+    color: var(--color-primario) !important;
+}
+
+/* --- Botones -------------------------------------------------------------- */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-dark:hover {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+.btn-danger {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: var(--color-acento-oscuro);
+    border-color: var(--color-acento-oscuro);
+}
+
+/* --- Login ---------------------------------------------------------------- */
+.pagina-login {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.pagina-login .card {
+    border-top: 5px solid var(--color-acento);
+    padding: 12px;
+}
+
+/* --- Home ----------------------------------------------------------------- */
+.hero {
+    background: linear-gradient(135deg, var(--color-primario) 0%, #333 100%);
+    color: #fff;
+    border-radius: var(--radio);
+    padding: 40px 32px;
+    margin-bottom: 28px;
+    border-bottom: 4px solid var(--color-acento);
+}
+
+.hero h1 {
+    color: #fff;
+}
+
+.hero .lead {
+    color: #d0d0d0;
+}
+
+.home-card .bi {
+    font-size: 2rem;
+    color: var(--color-acento);
+}
+
+.home-card:hover {
+    transform: translateY(-3px);
+}
+
+/* --- Alertas -------------------------------------------------------------- */
+.alert {
+    border-radius: var(--radio);
+    border: none;
+}
+
+/* --- Responsive (móvil) --------------------------------------------------- */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .kpi-valor {
+        font-size: 1.4rem;
+    }
+
+    .hero {
+        padding: 28px 20px;
+    }
+
+    .filtros .DateInput {
+        width: 42%;
+    }
+}
