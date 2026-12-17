@@ -62,7 +62,8 @@ dash_futbol/
 ├── utils/
 │   ├── cache.py            # Objeto de caché compartido
 │   ├── data_loader.py      # Acceso a las dos fuentes de datos + caché + errores
-│   └── pdf_export.py       # Plantilla de los informes PDF (fpdf2)
+│   ├── pdf_export.py       # Plantilla de los informes PDF (fpdf2)
+│   └── graficos_png.py     # Gráficos del PDF sin Chrome (matplotlib)
 ├── scripts/
 │   └── generar_datos.py    # Genera los datos sintéticos
 ├── data/                   # performance.csv y gps.db
@@ -72,6 +73,8 @@ dash_futbol/
 │   ├── Tarea_Modulo_9_Sergio_Cardona.pdf  # Memoria de la tarea
 │   └── capturas/           # Capturas de pantalla de la app
 ├── requirements.txt
+├── Procfile                # Comando de arranque en producción (gunicorn)
+├── .python-version         # Versión de Python para el despliegue
 └── README.md
 ```
 
@@ -116,6 +119,20 @@ La memoria de la tarea (funcionalidades, capturas de pantalla, decisiones de dis
 
 ---
 
+## 🌐 Publicación en Render
+
+La app se publica como *Web Service* en [Render](https://render.com), conectado a este repositorio:
+
+| Campo | Valor |
+|-------|-------|
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:server --timeout 120` |
+| Variable de entorno | `SECRET_KEY` (clave aleatoria para firmar las cookies) |
+
+En el plan gratuito la app se duerme tras 15 minutos sin visitas: la primera carga puede tardar alrededor de un minuto.
+
+---
+
 ## 📊 Datos
 
 Los datos son **sintéticos** y se generan con una semilla fija, de modo que siempre salen iguales. Jugadores y rivales son ficticios.
@@ -131,7 +148,7 @@ Los datos GPS del partido (MD) son coherentes con los minutos jugados del CSV: q
 
 ## 🛠️ Solución de problemas
 
-- **Los gráficos no aparecen en el PDF:** kaleido necesita Chrome para convertir los gráficos en imagen. Ejecutar `plotly_get_chrome`.
+- **Los gráficos del PDF se ven algo distintos a los de la web:** kaleido necesita Chrome para convertirlos en imagen. Si no lo encuentra, la app los dibuja con matplotlib. Para usar kaleido, ejecutar `plotly_get_chrome`.
 - **"No se encuentra data/…":** ejecutar `python scripts/generar_datos.py`.
 - **`ModuleNotFoundError`:** comprobar que el entorno virtual está activado (`(venv)` en la terminal).
 
@@ -139,4 +156,4 @@ Los datos GPS del partido (MD) son coherentes con los minutos jugados del CSV: q
 
 ## 🧰 Tecnologías
 
-Dash · Plotly · Dash Bootstrap Components · Dash AG Grid · Flask-Login · Flask-Caching · pandas · SQLite · fpdf2 · kaleido
+Dash · Plotly · Dash Bootstrap Components · Dash AG Grid · Flask-Login · Flask-Caching · pandas · SQLite · fpdf2 · kaleido · matplotlib · gunicorn

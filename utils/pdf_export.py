@@ -1,6 +1,7 @@
 """
 Generación de informes PDF con plantilla personalizada (librería fpdf2).
-Los gráficos de Plotly se convierten a imagen PNG con kaleido.
+Los gráficos de Plotly se convierten a imagen PNG con kaleido y, si no hay Chrome
+(por ejemplo, en el servidor publicado), con la alternativa de graficos_png.py.
 """
 from __future__ import annotations
 
@@ -10,6 +11,8 @@ from datetime import datetime
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 from fpdf.fonts import FontFace
+
+from utils.graficos_png import figura_a_png
 
 # Paleta corporativa del informe
 COLOR_PRIMARIO = (20, 20, 20)     # negro
@@ -97,13 +100,15 @@ class InformePDF(FPDF):
         self.set_y(y + 24)
 
     def grafico(self, fig, alto_px=420):
-        """Inserta una figura de Plotly. Si kaleido falla, deja un aviso en su lugar."""
+        """Inserta una figura de Plotly. Sin kaleido/Chrome, usa la alternativa ligera."""
         try:
             png = fig.to_image(format="png", width=1000, height=alto_px, scale=2)
-        except Exception:
-            self.texto("Gráfico no disponible: no se pudo convertir a imagen "
-                       "(ejecuta 'plotly_get_chrome' en la terminal).")
-            return
+        except Exception:  # Chrome no disponible
+            try:
+                png = figura_a_png(fig, 1000, alto_px)
+            except Exception as e:
+                self.texto(f"Gráfico no disponible: no se pudo convertir a imagen ({e}).")
+                return
         alto_mm = self.epw * alto_px / 1000
         if self.get_y() + alto_mm > self.h - 18:  # si no cabe, página nueva
             self.add_page()
