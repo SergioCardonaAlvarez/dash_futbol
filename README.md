@@ -4,6 +4,8 @@ Aplicación web desarrollada con **Dash + Plotly** para centralizar los datos de
 
 Tarea del **Módulo 9** del Máster en Python Avanzado Aplicado al Deporte.
 
+🌐 **App publicada:** <https://dash-futbol-sergio.onrender.com> (la primera carga puede tardar alrededor de un minuto)
+
 ---
 
 ## 🔐 Acceso
